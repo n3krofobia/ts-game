@@ -1,0 +1,94 @@
+:root {
+    --tlo: #eef1f5;
+    --karta: #ffffff;
+    --tekst: #1f2937;
+    --akcent: #2563eb;
+    --akcent-hover: #1d4ed8;
+    --ramka: #d1d5db;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--tlo);
+    color: var(--tekst);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+h1 {
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+#wyjscie {
+    background: #111827;
+    color: #4ade80;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    height: 320px;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.panel {
+    background: var(--karta);
+    border: 1px solid var(--ramka);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 14px;
+}
+
+.panel h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6b7280;
+    margin: 0 0 8px;
+}
+
+button {
+    background: var(--akcent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin: 3px 3px 3px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--akcent-hover);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#btn-start {
+    background: #16a34a;
+}
+
+#btn-start:hover {
+    background: #15803d;
+}
+
+textarea {
+    width: 100%;
+    height: 70px;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid var(--ramka);
+    border-radius: 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    resize: vertical;
+}

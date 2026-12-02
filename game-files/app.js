@@ -1,11 +1,18 @@
 class Gra {
   constructor() {
-    const stan = stanPoczatkowy();
+    this.stan = stanPoczatkowy();
+    this.wyjscie = document.getElementById("wyjscie");
+  }
+
+  wypisz(tekst) {
+    this.wyjscie.textContent += tekst + "\n";
+    this.wyjscie.scrollTop = this.wyjscie.scrollHeight;
   }
 
   start() {
     this.stan = stanPoczatkowy();
-    console.log("UCIECZKA Z SERWEROWNI. Zasilanie awaryjne wystarczy na 10 tur.");
+    this.wyjscie.textContent = "";
+    this.wypisz("UCIECZKA Z SERWEROWNI. Zasilanie awaryjne wystarczy na 10 tur.");
     this.pomoc(false);
     this.rozejrzyj(false);
 
@@ -14,12 +21,12 @@ class Gra {
 
   zakonczTure() {
     this.stan.energia = this.stan.energia - 1;
-    console.log("Pozostala energia: " + this.stan.energia);
+    this.wypisz("Pozostala energia: " + this.stan.energia);
     if (this.stan.wygrana) {
-      console.log("WYGRANA! Drzwi otwarte. Mozesz wrocic do domu.");
+      this.wypisz("WYGRANA! Drzwi otwarte. Mozesz wrocic do domu.");
     } else if (this.stan.energia === 0) {
       this.stan.koniec = true;
-      console.log("PRZEGRANA. Zasilanie awaryjne padlo. Wpisz start().");
+      this.wypisz("PRZEGRANA. Zasilanie awaryjne padlo. Kliknij start.");
     }
   }
 
@@ -35,25 +42,26 @@ class Gra {
     
   }
   pomoc(saveToHistory = true) {
-    console.log('Dostepne:  gra.start(), gra.pomoc(), gra.status(), gra.mapa(), gra.rozejrzyj(), gra.idz("prawo"), gra.akcja("karta")');
-    console.log("gra.start(): Resetuje wszystkie zmienne, wypisuje pomoc i opis");
-    console.log("gra.pomoc(): Wypisuje komendy i zasady");
-    console.log("gra.status(): Pokazuje aktualne dane");
-    console.log("gra.mapa(): Pętlą wypisuje cztery pokoje i zaznacza aktualny");
-    console.log("gra.rozejrzyj(): Opisuje aktualny pokój i przedmioty");
-    console.log("gra.idz(\"prawo\"): ruch w kierunku podanych w nawiasie w tym przypadku w prawo");
-    console.log("gra.akcja(\"karta\"): wykonuje akcje, dostepne wartosci: \"karta\", \"bezpiecznik\", \"napraw\", \"wyjdz\"");
-    console.log("gra.stan.historia: wyswietla historie wpisanych komend");
+    this.wypisz("Dostepne przyciski: start, pomoc, status, mapa, rozejrzyj, historia, lewo, prawo, karta, bezpiecznik, napraw, wyjdz, exportJSON, importJSON");
+    this.wypisz("start: Resetuje wszystkie zmienne, wypisuje pomoc i opis");
+    this.wypisz("pomoc: Wypisuje komendy i zasady");
+    this.wypisz("status: Pokazuje aktualne dane");
+    this.wypisz("mapa: Pętlą wypisuje cztery pokoje i zaznacza aktualny");
+    this.wypisz("rozejrzyj: Opisuje aktualny pokój i przedmioty");
+    this.wypisz("lewo / prawo: ruch w podanym kierunku");
+    this.wypisz("karta, bezpiecznik, napraw, wyjdz: wykonuja akcje");
+    this.wypisz("historia: wyswietla historie wpisanych komend");
+    this.wypisz("exportJSON / importJSON: zapis i wczytanie stanu gry (pole tekstowe pod przyciskami)");
     
     if (saveToHistory)
       this.stan.historia.push("gra.pomoc()");
   }
   status() {
-    console.log(`Pokój: ${this.stan.pokoj}(${nazwaPokoju(this.stan.pokoj)})`);
-    console.log(`Energia: ${this.stan.energia}`);
-    console.log(`Karta: ${this.stan.karta ? "tak" : "nie"}`);
-    console.log(`Bezpiecznik: ${this.stan.bezpiecznik ? "tak" : "nie"}`);
-    console.log(`Zasilanie: ${this.stan.zasilanie ? "tak" : "nie"}`);
+    this.wypisz(`Pokój: ${this.stan.pokoj}(${this.nazwaPokoju(this.stan.pokoj)})`);
+    this.wypisz(`Energia: ${this.stan.energia}`);
+    this.wypisz(`Karta: ${this.stan.karta ? "tak" : "nie"}`);
+    this.wypisz(`Bezpiecznik: ${this.stan.bezpiecznik ? "tak" : "nie"}`);
+    this.wypisz(`Zasilanie: ${this.stan.zasilanie ? "tak" : "nie"}`);
     
     let statusGry = "";
     if (this.stan.wygrana)
@@ -63,13 +71,13 @@ class Gra {
     else
       statusGry = "w trakcie";
 
-    console.log(`Status gry: ${statusGry}`);
+    this.wypisz(`Status gry: ${statusGry}`);
 
     this.stan.historia.push("gra.status()");
   }
   mapa(saveToHistory = true) {
     for (let i = 1; i <= 4; i++) {
-      console.log(`${i} ${this.nazwaPokoju(i)}${i === this.stan.pokoj ? " <-- jestes tutaj" : ""}`);
+      this.wypisz(`${i} ${this.nazwaPokoju(i)}${i === this.stan.pokoj ? " <-- jestes tutaj" : ""}`);
     }
 
     if (saveToHistory)
@@ -79,23 +87,23 @@ class Gra {
     switch(this.stan.pokoj) {
       case 1: {
         if (!this.stan.karta)
-          console.log("Karta leży na biurku");
+          this.wypisz("Karta leży na biurku");
         break;
       }
       case 2: {
         if (!this.stan.bezpiecznik && !this.stan.zasilanie)
-          console.log("Bezpiecznik leży na półce");
+          this.wypisz("Bezpiecznik leży na półce");
         break;
       }
       case 3: {
         if (this.stan.zasilanie)
-          console.log("Zasilanie działa");
+          this.wypisz("Zasilanie działa");
         else
-          console.log("Zasilanie nie działa");
+          this.wypisz("Zasilanie nie działa");
         break;
       }
       case 4: {
-        console.log("Wymagania: musisz znaleźć kartę i bezpiecznik, przywrócić zasilanie i wyjść");
+        this.wypisz("Wymagania: musisz znaleźć kartę i bezpiecznik, przywrócić zasilanie i wyjść");
         break;
       }
     }
@@ -104,9 +112,13 @@ class Gra {
       this.stan.historia.push("gra.rozejrzyj()");
   }
 
+  historia() {
+    this.wypisz("Historia: " + this.stan.historia.join(", "));
+  }
+
   idz(kierunek) {
     if (this.stan.koniec) {
-      console.log("Koniec gry, nie mozesz sie ruszyc");
+      this.wypisz("Koniec gry, nie mozesz sie ruszyc");
       return;
     }
     let nastepnyPokoj = this.stan.pokoj;
@@ -120,12 +132,12 @@ class Gra {
         break;
       }
       default: {
-        console.log("nieznany kierunek, dostepne opcje: \"prawo\", \"lewo\"");
+        this.wypisz("nieznany kierunek, dostepne opcje: \"prawo\", \"lewo\"");
         return;
       }
     }
     if (1 > nastepnyPokoj || nastepnyPokoj > 4) {
-      console.log("nie mozesz wejsc w sciane");
+      this.wypisz("nie mozesz wejsc w sciane");
       return;
     }
     
@@ -139,7 +151,7 @@ class Gra {
   akcja(co) {
     if(this.stan.koniec === true)
     {
-      console.log("Nie mozesz wykonac akcji nie ma aktywnej gry.");
+      this.wypisz("Nie mozesz wykonac akcji nie ma aktywnej gry.");
       return;
     }
     switch (co) {
@@ -147,9 +159,9 @@ class Gra {
         {
           if (this.stan.pokoj == 1 && this.stan.karta == false) {
             this.stan.karta = true;
-            console.log("Zabierasz karte.");
+            this.wypisz("Zabierasz karte.");
           } else {
-            console.log("Tutaj nie ma karty do zabrania");
+            this.wypisz("Tutaj nie ma karty do zabrania");
             return;
           }
           break;
@@ -158,9 +170,9 @@ class Gra {
         {
           if(this.stan.pokoj == 2 && this.stan.bezpiecznik == false && this.stan.zasilanie == false) {
             this.stan.bezpiecznik = true;
-            console.log("Zabierasz bezpiecznik.");
+            this.wypisz("Zabierasz bezpiecznik.");
           } else {
-            console.log("Tutaj nie ma bezpiecznika do zabrania");
+            this.wypisz("Tutaj nie ma bezpiecznika do zabrania");
             return;
           }
           break;
@@ -170,9 +182,9 @@ class Gra {
           if(this.stan.pokoj == 3 && this.stan.bezpiecznik == true && this.stan.zasilanie == false) {
             this.stan.bezpiecznik = false;
             this.stan.zasilanie = true;
-            console.log("Naprawiles zasilanie!");
+            this.wypisz("Naprawiles zasilanie!");
           } else {
-            console.log("Nie możesz teraz naprawić zasilania.");
+            this.wypisz("Nie możesz teraz naprawić zasilania.");
             return;
           }
           break;
@@ -182,10 +194,10 @@ class Gra {
           if (this.stan.pokoj == 4 && this.stan.karta == true && this.stan.zasilanie == true) {
             this.stan.wygrana = true;
             this.stan.koniec = true;
-            console.log("Wychodzisz z gry udalo ci sie przywrocic zasilanie!");
+            this.wypisz("Wychodzisz z gry udalo ci sie przywrocic zasilanie!");
           }
           else {
-            console.log("Nie mozesz teraz wyjsc z gry.");
+            this.wypisz("Nie mozesz teraz wyjsc z gry.");
             return;
           }
           break;
@@ -238,3 +250,28 @@ class Gra {
 let gra = new Gra();
 
 gra.start();
+
+function przycisk(id, funkcja) {
+  document.getElementById(id).addEventListener("click", funkcja);
+}
+
+przycisk("btn-start", () => gra.start());
+przycisk("btn-pomoc", () => gra.pomoc());
+przycisk("btn-status", () => gra.status());
+przycisk("btn-mapa", () => gra.mapa());
+przycisk("btn-rozejrzyj", () => gra.rozejrzyj());
+przycisk("btn-historia", () => gra.historia());
+przycisk("btn-lewo", () => gra.idz("lewo"));
+przycisk("btn-prawo", () => gra.idz("prawo"));
+przycisk("btn-karta", () => gra.akcja("karta"));
+przycisk("btn-bezpiecznik", () => gra.akcja("bezpiecznik"));
+przycisk("btn-napraw", () => gra.akcja("napraw"));
+przycisk("btn-wyjdz", () => gra.akcja("wyjdz"));
+
+przycisk("btn-export", () => {
+  document.getElementById("json").value = gra.exportJSON();
+});
+przycisk("btn-import", () => {
+  const wynik = gra.importJSON(document.getElementById("json").value);
+  if (wynik) gra.wypisz(wynik);
+});

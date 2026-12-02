@@ -1,15 +1,49 @@
 <!doctype html>
 <html lang="pl">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ucieczka z serwerowni</title>
-  <script src="engine.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.ts" defer></script>
 </head>
+
 <body>
   <h1>Ucieczka z serwerowni</h1>
-  <p>Otwórz konsolę dewelopera (F12 → Console) i wpisz <code>pomoc()</code>.</p>
-  <p>Kod edytuj w app.js. Po zapisaniu odśwież stronę.</p>
+
+  <div id="wyjscie"></div>
+
+  <div class="panel">
+    <h2>Gra</h2>
+    <button id="btn-start">start</button>
+    <button id="btn-pomoc">pomoc</button>
+    <button id="btn-status">status</button>
+    <button id="btn-mapa">mapa</button>
+    <button id="btn-rozejrzyj">rozejrzyj</button>
+    <button id="btn-historia">historia</button>
+  </div>
+
+  <div class="panel">
+    <h2>Ruch</h2>
+    <button id="btn-lewo">lewo</button>
+    <button id="btn-prawo">prawo</button>
+  </div>
+
+  <div class="panel">
+    <h2>Akcje</h2>
+    <button id="btn-karta">karta</button>
+    <button id="btn-bezpiecznik">bezpiecznik</button>
+    <button id="btn-napraw">napraw</button>
+    <button id="btn-wyjdz">wyjdz</button>
+  </div>
+
+  <div class="panel">
+    <h2>JSON</h2>
+    <button id="btn-export">exportJSON</button>
+    <button id="btn-import">importJSON</button>
+    <textarea id="json"></textarea>
+  </div>
 </body>
+
 </html>
