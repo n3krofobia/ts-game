@@ -1,5 +1,5 @@
-import { MAKS_ENERGIA, stanPoczatkowy } from "./engine";
-import type { Stan, Kierunek, Akcja } from "./engine";
+import { MAKS_ENERGIA, stanPoczatkowy } from "./engine.ts";
+import type { Stan, Kierunek, Akcja } from "./engine.ts";
 
 function pobierzElement(id: string): HTMLElement {
     const element: HTMLElement | null = document.getElementById(id);
