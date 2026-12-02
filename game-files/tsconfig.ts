@@ -1,12 +1,12 @@
 {
-    "compilerOptions": {
-        "target": "ES2020",
-            "module": "ESNext",
-                "moduleResolution": "bundler",
-                    "lib": ["ES2020", "DOM"],
-                        "strict": true,
-                            "noEmit": true,
-                                "isolatedModules": true
-    },
-    "include": ["engine.ts", "app.ts"]
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2020", "DOM"],
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true
+  },
+  "include": ["engine.ts", "app.ts"]
 }
