@@ -10,8 +10,8 @@ function pobierzElement(id: string): HTMLElement {
 }
 
 class Gra {
-    stan: Stan;
-    wyjscie: HTMLElement;
+    public stan: Stan;
+    public wyjscie: HTMLElement;
 
     constructor() {
         this.stan = stanPoczatkowy();

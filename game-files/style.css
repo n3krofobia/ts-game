@@ -1,9 +1,9 @@
 :root {
-    --tlo: #eef1f5;
+    --tlo: #F3E2FF;
     --karta: #ffffff;
-    --tekst: #1f2937;
-    --akcent: #2563eb;
-    --akcent-hover: #1d4ed8;
+    --tekst: #342340;
+    --akcent: #9B69BF;
+    --akcent-hover: #81589F;
     --ramka: #d1d5db;
 }
 
@@ -12,7 +12,7 @@
 }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: Helvetica, sans-serif;
     background: var(--tlo);
     color: var(--tekst);
     max-width: 720px;
@@ -26,8 +26,8 @@ h1 {
 }
 
 #wyjscie {
-    background: #111827;
-    color: #4ade80;
+    background: #130D18;
+    color: #CDB4DF;
     font-family: Consolas, "Courier New", monospace;
     font-size: 14px;
     line-height: 1.5;
@@ -49,7 +49,6 @@ h1 {
 .panel h2 {
     font-size: 13px;
     text-transform: uppercase;
-    letter-spacing: 1px;
     color: #6b7280;
     margin: 0 0 8px;
 }
@@ -69,16 +68,12 @@ button:hover {
     background: var(--akcent-hover);
 }
 
-button:active {
-    transform: translateY(1px);
-}
-
 #btn-start {
-    background: #16a34a;
+    background: #9B69BF;
 }
 
 #btn-start:hover {
-    background: #15803d;
+    background: #81589F;
 }
 
 textarea {
