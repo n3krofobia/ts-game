@@ -1,20 +1,12 @@
-:root {
-    --tlo: #F3E2FF;
-    --karta: #ffffff;
-    --tekst: #342340;
-    --akcent: #9B69BF;
-    --akcent-hover: #81589F;
-    --ramka: #d1d5db;
-}
-
 * {
     box-sizing: border-box;
 }
 
 body {
     font-family: Helvetica, sans-serif;
-    background: var(--tlo);
-    color: var(--tekst);
+    background: #F3E2FF;
+    color: #342340;
+    ;
     max-width: 720px;
     margin: 0 auto;
     padding: 24px 16px;
@@ -39,8 +31,8 @@ h1 {
 }
 
 .panel {
-    background: var(--karta);
-    border: 1px solid var(--ramka);
+    background: #ffffff;
+    border: 1px solid #d1d5db;
     border-radius: 8px;
     padding: 12px 14px;
     margin-top: 14px;
@@ -54,7 +46,7 @@ h1 {
 }
 
 button {
-    background: var(--akcent);
+    background: #9B69BF;
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -65,7 +57,7 @@ button {
 }
 
 button:hover {
-    background: var(--akcent-hover);
+    background: #81589F;
 }
 
 #btn-start {
@@ -81,7 +73,7 @@ textarea {
     height: 70px;
     margin-top: 6px;
     padding: 8px;
-    border: 1px solid var(--ramka);
+    border: 1px solid #d1d5db;
     border-radius: 6px;
     font-family: Consolas, "Courier New", monospace;
     font-size: 13px;
